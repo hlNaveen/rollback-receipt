@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "events": [
+    {
+      "kind": "baseline",
+      "digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "at": "2026-01-01T00:00:00.000Z",
+      "probe": "GET /healthz",
+      "outcome": "pass"
+    },
+    {
+      "kind": "deploy",
+      "digest": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "at": "2026-01-01T00:00:01.000Z"
+    },
+    {
+      "kind": "regression",
+      "digest": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "at": "2026-01-01T00:00:02.000Z",
+      "probe": "GET /healthz",
+      "outcome": "fail"
+    },
+    {
+      "kind": "rollback",
+      "digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "at": "2026-01-01T00:00:03.000Z"
+    },
+    {
+      "kind": "recovery",
+      "digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "at": "2026-01-01T00:00:04.000Z",
+      "probe": "GET /healthz",
+      "outcome": "pass"
+    }
+  ]
+}
